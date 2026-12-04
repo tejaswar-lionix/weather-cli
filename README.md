@@ -17,6 +17,7 @@ python3 -c "from weather import *; print(describe_weather_code(61))"
 - Geocoding and current conditions via Open-Meteo
 - Celsius or Fahrenheit via current(city, units=...) and forecast(city, units=...)
 - Multiple cities in order via current_many(cities, units=...)
+- Multiple formatted results with format_many(results)
 - Injectable HTTP layer for offline tests
 - Three-day forecast data with WeatherClient.forecast(city)
 - Three-day forecast formatting with format_forecast(data)

@@ -37,6 +37,11 @@ def format_weather(data):
     )
 
 
+def format_many(results):
+    """Format several weather results, one per line."""
+    return "\n".join(format_weather(result) for result in results)
+
+
 class WeatherClient:
     def __init__(self, http_get=_http_get):
         self._get = http_get

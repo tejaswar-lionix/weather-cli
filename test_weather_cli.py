@@ -210,5 +210,34 @@ class CurrentDescriptionTests(unittest.TestCase):
         self.assertEqual(data["description"], "partly cloudy")
 
 
+class FormatManyTests(unittest.TestCase):
+    def test_formats_each_result_on_its_own_line(self):
+        from weather import format_many
+
+        results = [
+            {
+                "city": "Berlin",
+                "temperature": 12.3,
+                "description": "partly cloudy",
+                "unit": "C",
+            },
+            {
+                "city": "Paris",
+                "temperature": 54.1,
+                "description": "clear sky",
+                "unit": "F",
+            },
+        ]
+        lines = format_many(results).splitlines()
+        self.assertEqual(len(lines), 2)
+        self.assertEqual(lines[0], "Berlin: 12.3 C, partly cloudy")
+        self.assertEqual(lines[1], "Paris: 54.1 F, clear sky")
+
+    def test_empty_results_returns_empty_string(self):
+        from weather import format_many
+
+        self.assertEqual(format_many([]), "")
+
+
 if __name__ == "__main__":
     unittest.main()
